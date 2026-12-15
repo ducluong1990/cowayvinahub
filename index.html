@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0066B3">
+  <meta name="description" content="Kho Content & Trình tạo Prompt ảnh AI dành cho đội ngũ HP, HM và Sale Coway Vina.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Coway Content">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Coway Content Hub — Kho Content & Prompt Ảnh AI cho HP</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+  <!-- Font Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/style.css">
+
+  <!-- Bộ icon vector mảnh Lucide -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <!--
+    Thư viện dành riêng cho Admin được tải tự động khi Admin upload file
+    (để HP mở web trên điện thoại nhanh hơn):
+      - SheetJS  : https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js
+      - Mammoth  : https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js
+  -->
+</head>
+<body>
+  <a class="skip-link" href="#library">Bỏ qua, tới Kho Content</a>
+
+  <!-- ===================== THANH HEADER ===================== -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#overview" aria-label="Coway Content Hub — Trang chủ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0066B3"/><stop offset="1" stop-color="#06A7E2"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#bg1)"/><path d="M16 6.5c3.6 4.3 6.5 7.9 6.5 11.4A6.5 6.5 0 0 1 9.5 17.9C9.5 14.4 12.4 10.8 16 6.5Z" fill="#fff"/><path d="M13 18.6a3.2 3.2 0 0 0 3.1 3.1" stroke="#06A7E2" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+        </span>
+        <span class="brand-text"><b>Coway Content Hub</b><small>HP · HM · Sale — Coway Vina</small></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
+        <a href="#overview" data-nav="overview"><i data-lucide="layout-grid"></i><span>Tổng quan & Đối tượng</span></a>
+        <a href="#library" data-nav="library"><i data-lucide="library-big"></i><span>Kho Content & Tạo Ảnh</span></a>
+        <a href="#guide" data-nav="guide"><i data-lucide="book-open-check"></i><span>Hướng dẫn, Khung Giờ & Icon</span></a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn-profile" id="btnProfile" type="button">
+          <i data-lucide="user-round"></i><span id="profileLabel">Hồ sơ của tôi</span>
+        </button>
+        <button class="btn-admin" id="btnAdmin" type="button" aria-label="Cổng Admin">
+          <i data-lucide="shield"></i><span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Thanh báo bản nháp Admin (chỉ hiện trên máy Admin) -->
+  <div class="draft-banner" id="draftBanner" hidden>
+    <div class="container draft-inner">
+      <span><i data-lucide="pencil-ruler"></i> Bạn đang xem <b>bản nháp Admin</b> chưa xuất bản trên máy này.</span>
+      <span class="draft-actions">
+        <button class="btn btn-sm btn-light" id="draftOpenAdmin" type="button">Mở Admin để xuất bản</button>
+        <button class="btn btn-sm btn-ghost-light" id="draftDiscard" type="button">Bỏ bản nháp</button>
+      </span>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ===================== PHÂN KHU 1: TỔNG QUAN ===================== -->
+    <section id="overview" class="section section-hero" data-section="overview">
+      <div class="hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <span class="eyebrow"><i data-lucide="droplets"></i> Hệ thống Content chiến lược HP & Sale</span>
+            <h1>Đăng đúng bài, đúng chặng, đúng giờ — <span class="nowrap">ra đơn tự nhiên.</span></h1>
+            <p>Chọn nhóm của bạn, cá nhân hóa bài viết trong 30 giây, chèn SĐT & icon, copy Prompt ảnh AI khớp từng bài rồi đăng ngay lên Facebook / Zalo.</p>
+            <div class="hero-cta">
+              <a class="btn btn-white" href="#library"><i data-lucide="library-big"></i> Mở Kho Content</a>
+              <button class="btn btn-outline-white" id="heroProfile" type="button"><i data-lucide="user-cog"></i> Cài hồ sơ HP</button>
+            </div>
+          </div>
+          <div class="hero-stats" id="heroStats" aria-label="Số liệu kho content"></div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Tổng quan hệ thống content & đối tượng sử dụng</h2>
+            <p>Xác định đúng nhóm của bạn. Bấm vào thẻ nhóm hoặc từng chặng để mở Kho Content đã lọc sẵn.</p>
+          </div>
+        </div>
+        <div class="group-grid" id="groupCards"></div>
+      </div>
+    </section>
+
+    <!-- ===================== PHÂN KHU 3: KHO CONTENT ===================== -->
+    <section id="library" class="section section-alt" data-section="library">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Kho Content tương tác & Studio cá nhân hóa</h2>
+            <p>Gõ có dấu hay không dấu đều tìm được. Bấm vào một bài để sửa, chèn SĐT, icon và tạo Prompt ảnh AI.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="filterBar">
+          <div class="filter-top">
+            <label class="search-box" for="searchInput">
+              <i data-lucide="search"></i>
+              <input id="searchInput" type="search" inputmode="search" autocomplete="off"
+                     placeholder="Tìm mã bài, tiêu đề, nỗi đau, tên máy (Neo Plus, Storm…)">
+              <kbd class="desktop-only">Ctrl K</kbd>
+            </label>
+            <button class="btn btn-ghost btn-filter-toggle" id="btnToggleFilters" type="button" aria-expanded="false" aria-controls="moreFilters">
+              <i data-lucide="sliders-horizontal"></i><span>Lọc</span><b class="filter-count" id="filterCount" hidden></b>
+            </button>
+            <div class="view-toggle desktop-only" role="group" aria-label="Chế độ xem">
+              <button type="button" data-view="grid" class="active" aria-label="Dạng thẻ"><i data-lucide="layout-grid"></i><span>Thẻ</span></button>
+              <button type="button" data-view="table" aria-label="Dạng bảng"><i data-lucide="table-2"></i><span>Bảng</span></button>
+            </div>
+          </div>
+          <div class="chip-row scroll-x" id="groupChips" aria-label="Lọc theo nhóm"></div>
+          <div class="chip-row scroll-x" id="stageChips" aria-label="Lọc theo chặng"></div>
+          <div class="filter-selects" id="moreFilters">
+            <label class="select-wrap"><span>Tỷ lệ nhắc SP</span><select id="rateFilter"></select></label>
+            <label class="select-wrap"><span>Trạng thái</span>
+              <select id="statusFilter">
+                <option value="">Tất cả</option>
+                <option value="ready">Đã có bài</option>
+                <option value="pending">Đang chờ lên bài</option>
+              </select>
+            </label>
+            <label class="select-wrap"><span>Của tôi</span>
+              <select id="postedFilter">
+                <option value="">Tất cả</option>
+                <option value="todo">Bài tôi chưa đăng</option>
+                <option value="done">Bài tôi đã đăng</option>
+              </select>
+            </label>
+            <button class="btn btn-ghost btn-sm" id="resetFilters" type="button"><i data-lucide="rotate-ccw"></i> Xóa lọc</button>
+          </div>
+        </div>
+
+        <div class="result-meta" id="resultMeta" aria-live="polite"></div>
+        <div id="articleList" class="article-list"></div>
+      </div>
+    </section>
+
+    <!-- ===================== PHÂN KHU 2: HƯỚNG DẪN ===================== -->
+    <section id="guide" class="section" data-section="guide">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Hướng dẫn, khung giờ vàng & quy tắc icon</h2>
+            <p>Nắm trong một phút: quy trình 5 bước, 4 khung giờ đăng hiệu quả và cách dùng icon cho từng nhóm.</p>
+          </div>
+        </div>
+
+        <details class="acc" id="accSteps" open>
+          <summary><span class="acc-icon"><i data-lucide="list-ordered"></i></span><span class="acc-title">Hướng dẫn sử dụng & quy trình 5 bước đăng bài ra đơn tự nhiên</span><i data-lucide="chevron-down" class="acc-chevron"></i></summary>
+          <div class="acc-body"><div class="steps" id="stepsBox"></div></div>
+        </details>
+
+        <details class="acc" id="accHours" open>
+          <summary><span class="acc-icon"><i data-lucide="clock-3"></i></span><span class="acc-title">Bảng 4 khung giờ vàng đăng bài</span><i data-lucide="chevron-down" class="acc-chevron"></i></summary>
+          <div class="acc-body"><div class="hours" id="hoursBox"></div></div>
+        </details>
+
+        <details class="acc" id="accIcons" open>
+          <summary><span class="acc-icon"><i data-lucide="smile-plus"></i></span><span class="acc-title">Cách thêm icon cho từng nhóm (chống rối mắt, giữ nét sang trọng Coway)</span><i data-lucide="chevron-down" class="acc-chevron"></i></summary>
+          <div class="acc-body"><div class="icon-rules" id="iconRulesBox"></div></div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Coway Content Hub · Dành cho đội ngũ HP, HM & Sale Coway Vina</span>
+      <span id="versionLabel"></span>
+    </div>
+  </footer>
+
+  <!-- ===================== CỬA SỔ CHI TIẾT BÀI VIẾT ===================== -->
+  <div class="modal detail-modal" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-backdrop" data-close="detail"></div>
+    <div class="detail-shell" id="detailShell"></div>
+  </div>
+
+  <!-- ===================== HỒ SƠ HP ===================== -->
+  <div class="modal" id="profileModal" hidden role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+    <div class="modal-backdrop" data-close="profile"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="profileTitle"><i data-lucide="user-round-cog"></i> Hồ sơ của tôi</h3>
+        <button class="btn-icon" type="button" data-close="profile" aria-label="Đóng"><i data-lucide="x"></i></button>
+      </div>
+      <form class="modal-body profile-form" id="profileForm">
+        <p class="muted">Lưu 1 lần trên máy này. Web tự điền SĐT & chữ ký vào các bài bán hàng cho bạn.</p>
+        <div class="form-grid">
+          <label class="field"><span>Họ tên hiển thị</span><input name="name" autocomplete="name" placeholder="VD: Ngọc Anh"></label>
+          <label class="field"><span>Số điện thoại / Zalo</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="VD: 0912 345 678"></label>
+          <label class="field wide"><span>Chữ ký liên hệ (dòng giới thiệu ngắn)</span><input name="signatureTitle" placeholder="Tư vấn viên Coway Vina chính hãng"></label>
+          <label class="field"><span>Cách xưng hô quen dùng</span>
+            <select name="pronoun">
+              <option value="em">em</option><option value="mình">mình</option><option value="tớ">tớ</option>
+              <option value="chị">chị</option><option value="anh">anh</option><option value="tôi">tôi</option>
+            </select>
+          </label>
+          <label class="field"><span>Nhóm HP của tôi</span><select name="myGroup" id="profileGroupSelect"></select></label>
+          <label class="field wide"><span>Lời giới thiệu / câu chuyện riêng (chèn nhanh vào bài)</span>
+            <textarea name="intro" rows="3" placeholder="VD: Mình là Ngọc Anh, 3 năm đồng hành cùng hơn 200 gia đình ở Cầu Giấy…"></textarea></label>
+        </div>
+        <details class="mini-details">
+          <summary><i data-lucide="sparkles"></i> Tùy chọn nâng cao: AI biến tấu câu lệnh (Gemini API Key)</summary>
+          <p class="muted">Không bắt buộc. Có Key miễn phí tại Google AI Studio thì nút <b>AI Biến Tấu Câu Lệnh Mới</b> sẽ hiện trong phần Prompt ảnh. Key chỉ lưu trên máy này.</p>
+          <div class="form-grid">
+            <label class="field wide"><span>Gemini API Key</span><input name="geminiKey" type="password" autocomplete="off" placeholder="AIza…"></label>
+            <label class="field wide"><span>Tên model</span><input name="geminiModel" placeholder="gemini-2.5-flash"></label>
+          </div>
+        </details>
+        <div class="btn-row">
+          <button class="btn btn-primary" type="submit"><i data-lucide="save"></i> Lưu hồ sơ</button>
+          <button class="btn btn-ghost" type="button" data-close="profile">Để sau</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== CỔNG ADMIN ===================== -->
+  <div class="modal admin-modal" id="adminModal" hidden role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-backdrop" data-close="admin"></div>
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3 id="adminTitle"><i data-lucide="shield"></i> Cổng Admin — Cập nhật kho content</h3>
+        <button class="btn-icon" type="button" data-close="admin" aria-label="Đóng"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="adminBody"></div>
+    </div>
+  </div>
+
+  <!-- Hộp copy thủ công (dự phòng khi trình duyệt chặn copy) -->
+  <div class="manual-copy" id="manualCopy" hidden>
+    <div class="manual-copy-card">
+      <b>Nhấn giữ vào ô dưới → Chọn tất cả → Sao chép</b>
+      <textarea readonly rows="8"></textarea>
+      <button class="btn btn-primary btn-block" type="button" onclick="document.getElementById('manualCopy').hidden = true">Xong</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Thứ tự nạp: Dữ liệu -> Tiện ích -> Prompt ảnh -> Admin -> Điều phối giao diện -->
+  <script src="./js/data.js"></script>
+  <script src="./js/common.js"></script>
+  <script src="./js/image-prompt.js"></script>
+  <script src="./js/admin.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
